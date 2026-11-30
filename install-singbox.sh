@@ -68,7 +68,8 @@ cat > /usr/local/etc/sing-box/config.json <<-EOF
     "outbounds": [
         {
             "type": "direct",
-            "tag": "direct"
+            "tag": "direct",
+            "fallback_delay": "0s"
         }
     ]
 }

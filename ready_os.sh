@@ -163,3 +163,11 @@ sed -i "/PIDFile/a\ExecStartPost=/bin/sleep 0.1" /lib/systemd/system/nginx.servi
 systemctl daemon-reload
 systemctl enable nginx
 systemctl restart nginx
+
+
+# close IPV6
+cat > /etc/sysctl.d/99-disable-ipv6.conf <<'EOF'
+net.ipv6.conf.all.disable_ipv6=1
+net.ipv6.conf.default.disable_ipv6=1
+EOF
+sysctl -p /etc/sysctl.d/99-disable-ipv6.conf
